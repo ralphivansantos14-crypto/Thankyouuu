@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Heart's Day 🩵</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  background: linear-gradient(to bottom, #caf0f8, #ade8f4);
+  font-family: 'Poppins', sans-serif;
+  text-align:center;
+  overflow-x:hidden;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+  position:relative;
+}
+
+.container{
+  width:100%;
+  max-width:420px;
+  z-index:2;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+
+h1{
+  font-family:'Pacifico', cursive;
+  font-size:1.8rem;
+  color:#023e8a;
+  margin-bottom:15px;
+  display:none;
+}
+
+.message{
+  font-size:1rem;
+  color:#023e8a;
+  margin-bottom:20px;
+  display:none;
+  padding:0 10px;
+}
+
+img{
+  width:100%;
+  max-width:400px;
+  height:auto;
+  border-radius:20px;
+  margin-bottom:15px;
+  display:none;
+  animation: fadeIn 1s ease;
+}
+
+button{
+  padding:12px 20px;
+  font-size:1rem;
+  border:none;
+  border-radius:30px;
+  background:#ffffff;
+  color:#023e8a;
+  cursor:pointer;
+  margin-top:10px;
+  box-shadow:0 4px 10px rgba(0,0,0,0.1);
+  transition:0.3s;
+  display:none;
+  max-width:90%;
+}
+
+button:active{transform:scale(0.95);}
+
+/* Envelope */
+.envelope{
+  width:60%;
+  max-width:250px;
+  cursor:pointer;
+  transition:0.5s;
+  margin-bottom:20px;
+  display:none; /* hidden until preload triggers */
+}
+
+/* Floating Hearts */
+.heart{
+  position:absolute;
+  bottom:-20px;
+  width:18px;
+  height:18px;
+  background:#ade8f4;
+  transform:rotate(45deg);
+  animation: floatUp 6s linear infinite;
+  z-index:1;
+}
+
+.heart::before,
+.heart::after{
+  content:"";
+  position:absolute;
+  width:18px;
+  height:18px;
+  background:inherit;
+  border-radius:50%;
+}
+
+.heart::before{top:-9px;left:0;}
+.heart::after{left:-9px;top:0;}
+
+@keyframes floatUp{
+  0%{transform:translateY(0) rotate(45deg);opacity:1;}
+  100%{transform:translateY(-100vh) rotate(45deg);opacity:0;}
+}
+
+/* Slow hearts at ending */
+.heart.slow{animation-duration:10s !important;opacity:0.7;}
+
+/* Fade */
+@keyframes fadeIn{from{opacity:0;transform:translateY(20px);} to{opacity:1;transform:translateY(0);}}
+
+/* Final Message */
+.final-message{
+  margin-top:30px;
+  font-size:1.5rem;
+  font-family:'Pacifico', cursive;
+  color:#023e8a;
+  animation:fadeIn 2s ease forwards;
+  text-shadow:
+    0 0 10px #ade8f4,
+    0 0 20px #ffffff,
+    0 0 30px #ade8f4;
+  position:relative;
+}
+
+/* Sparkles */
+.sparkle{
+  position:absolute;
+  width:6px;
+  height:6px;
+  background:white;
+  border-radius:50%;
+  animation:sparkleAnim 2s infinite ease-in-out;
+}
+
+@keyframes sparkleAnim{
+  0%{opacity:0;transform:scale(0.5);}
+  50%{opacity:1;transform:scale(1.2);}
+  100%{opacity:0;transform:scale(0.5);}
+}
+
+/* Mobile tweaks */
+@media (max-width: 400px){
+  h1{font-size:1.6rem;}
+  .message{font-size:0.95rem;}
+  button{font-size:0.95rem;padding:10px 16px;}
+  .heart{width:14px;height:14px;}
+  .heart::before,.heart::after{width:14px;height:14px;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- Envelope -->
+  <img src="envelope.jpg" class="envelope" id="envelope" onload="enableEnvelope()" alt="Envelope">
+
+  <h1 id="title">Meng, Happy Heart's Day 🩵</h1>
+
+  <div class="message" id="message">
+    You make my heart smile every day. Being with you is my favorite thing.
+    I love every moment we share. My heart is happiest with you. 🤍
+  </div>
+
+  <!-- Pictures -->
+  <img src="pic1.jpg" class="slide">
+  <img src="pic2.jpg" class="slide">
+  <img src="pic3.jpg" class="slide">
+  <img src="pic4.jpg" class="slide">
+
+  <button id="nextBtn">Next 🩵</button>
+
+</div>
+
+<audio id="bg-music" src="music.mp3" loop></audio>
+
+<script>
+let currentImage = -1;
+let musicStarted = false;
+const buttonTexts = ["Next 🩵","More Memories 🤍","Keep Going 🩵","Last One 🤍"];
+
+function enableEnvelope(){
+  const envelope = document.getElementById("envelope");
+  envelope.style.display="block";
+  envelope.addEventListener("click", openEnvelope);
+}
+
+function openEnvelope(){
+  const envelope = document.getElementById("envelope");
+  const title = document.getElementById("title");
+  const message = document.getElementById("message");
+  const nextBtn = document.getElementById("nextBtn");
+  const music = document.getElementById("bg-music");
+  
+  envelope.style.transform="scale(0)";
+  setTimeout(()=>{
+    envelope.style.display="none";
+    title.style.display="block";
+    message.style.display="block";
+    nextBtn.style.display="inline-block";
+  },400);
+
+  // nextBtn click
+  nextBtn.addEventListener("click", ()=>{
+    if(!musicStarted){music.play(); musicStarted=true;}
+    const slides = document.querySelectorAll(".slide");
+    slides.forEach(img=>img.style.display="none");
+    currentImage++;
+    if(currentImage < slides.length){
+      slides[currentImage].style.display="block";
+      if(currentImage+1 < buttonTexts.length){nextBtn.textContent=buttonTexts[currentImage+1];}
+      else{nextBtn.textContent="Forever With You 🩵";}
+    } else {
+      nextBtn.style.display="none";
+      showFinalMessage();
+    }
+  });
+}
+
+function showFinalMessage(){
+  document.querySelectorAll(".heart").forEach(h=>h.classList.add("slow"));
+  const finalMessage = document.createElement("div");
+  finalMessage.classList.add("final-message");
+  finalMessage.innerHTML="I love you always, Meng 🩵🤍";
+  document.querySelector(".container").appendChild(finalMessage);
+
+  for(let i=0;i<12;i++){
+    const sparkle=document.createElement("div");
+    sparkle.classList.add("sparkle");
+    sparkle.style.top=Math.random()*100+"%";
+    sparkle.style.left=Math.random()*100+"%";
+    sparkle.style.animationDelay=Math.random()*2+"s";
+    finalMessage.appendChild(sparkle);
+  }
+}
+
+/* Floating Hearts */
+function createHearts(){
+  const colors=["#ade8f4","#ffffff"];
+  for(let i=0;i<120;i++){
+    const heart=document.createElement("div");
+    heart.classList.add("heart");
+    heart.style.backgroundColor=colors[Math.floor(Math.random()*colors.length)];
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.animationDuration=(5+Math.random()*5)+"s"; // slower for mobile
+    document.body.appendChild(heart);
+  }
+}
+createHearts();
+</script>
+
+</body>
+</html>
